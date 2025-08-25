@@ -1,0 +1,224 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "WebAuthn", "version": "1.0.0", "contact": {} },
+  "servers": [{ "url": "https://p577cvpt-8000.asse.devtunnels.ms" }],
+  "paths": {
+    "/generate-registration-options": {
+      "post": {
+        "tags": ["register"],
+        "summary": "options",
+        "description": "options",
+        "operationId": "options",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": { "type": "string", "example": "testuser" }
+                }
+              },
+              "examples": { "options": { "value": { "username": "testuser" } } }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } }
+      }
+    },
+    "/verify-registration": {
+      "post": {
+        "tags": ["register"],
+        "summary": "verify",
+        "description": "verify",
+        "operationId": "verify",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "authenticatorAttachment": {
+                    "type": "string",
+                    "example": "platform"
+                  },
+                  "clientExtensionResults": {
+                    "type": "object",
+                    "properties": {
+                      "credProps": {
+                        "type": "object",
+                        "properties": {
+                          "rk": { "type": "boolean", "example": true }
+                        }
+                      }
+                    }
+                  },
+                  "id": {
+                    "type": "string",
+                    "example": "BIC9w9-abFaOdcPXid0UXj8oIooYaU-z_rT8CU3_YYI"
+                  },
+                  "rawId": {
+                    "type": "string",
+                    "example": "BIC9w9-abFaOdcPXid0UXj8oIooYaU-z_rT8CU3_YYI"
+                  },
+                  "response": {
+                    "type": "object",
+                    "properties": {
+                      "attestationObject": {
+                        "type": "string",
+                        "example": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVik8u6Hdmy182rqsPt7jIjS-Mb3Zo9t0sqEYdQBGqH7-l9FAAAAAK3OAAI1vMYKZIsLJfHwVQMAIASAvcPfmmxWjnXD14ndFF4_KCKKGGlPs_60_AlN_2GCpQECAyYgASFYIBtb9ToKXyIxRD1yaWL3WUDHM4iia6k_7VGEUtNZ9ybiIlggo0204WMtarbtGge6APYjFH0V-K0P3eQ-qUSPIXbn7n4"
+                      },
+                      "authenticatorData": {
+                        "type": "string",
+                        "example": "8u6Hdmy182rqsPt7jIjS-Mb3Zo9t0sqEYdQBGqH7-l9FAAAAAK3OAAI1vMYKZIsLJfHwVQMAIASAvcPfmmxWjnXD14ndFF4_KCKKGGlPs_60_AlN_2GCpQECAyYgASFYIBtb9ToKXyIxRD1yaWL3WUDHM4iia6k_7VGEUtNZ9ybiIlggo0204WMtarbtGge6APYjFH0V-K0P3eQ-qUSPIXbn7n4"
+                      },
+                      "clientDataJSON": {
+                        "type": "string",
+                        "example": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiTVY4alJSUjZaVEUxcTNCWlNmcHF1WUVIUkFXdGxxSzZYT2U5SEZ2ZGZLWSIsIm9yaWdpbiI6Imh0dHBzOi8vcDU3N2N2cHQtODAwMC5hc3NlLmRldnR1bm5lbHMubXMiLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+                      },
+                      "publicKey": {
+                        "type": "string",
+                        "example": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEG1v1OgpfIjFEPXJpYvdZQMcziKJrqT_tUYRS01n3JuKjTbThYy1qtu0aB7oA9iMUfRX4rQ_d5D6pRI8hdufufg"
+                      },
+                      "publicKeyAlgorithm": { "type": "number", "example": -7 },
+                      "transports": {
+                        "type": "array",
+                        "items": { "type": "string", "example": "internal" },
+                        "example": ["internal"]
+                      }
+                    }
+                  },
+                  "type": { "type": "string", "example": "public-key" },
+                  "username": { "type": "string", "example": "kokila" }
+                }
+              },
+              "examples": {
+                "verify": {
+                  "value": {
+                    "authenticatorAttachment": "platform",
+                    "clientExtensionResults": { "credProps": { "rk": true } },
+                    "id": "BIC9w9-abFaOdcPXid0UXj8oIooYaU-z_rT8CU3_YYI",
+                    "rawId": "BIC9w9-abFaOdcPXid0UXj8oIooYaU-z_rT8CU3_YYI",
+                    "response": {
+                      "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVik8u6Hdmy182rqsPt7jIjS-Mb3Zo9t0sqEYdQBGqH7-l9FAAAAAK3OAAI1vMYKZIsLJfHwVQMAIASAvcPfmmxWjnXD14ndFF4_KCKKGGlPs_60_AlN_2GCpQECAyYgASFYIBtb9ToKXyIxRD1yaWL3WUDHM4iia6k_7VGEUtNZ9ybiIlggo0204WMtarbtGge6APYjFH0V-K0P3eQ-qUSPIXbn7n4",
+                      "authenticatorData": "8u6Hdmy182rqsPt7jIjS-Mb3Zo9t0sqEYdQBGqH7-l9FAAAAAK3OAAI1vMYKZIsLJfHwVQMAIASAvcPfmmxWjnXD14ndFF4_KCKKGGlPs_60_AlN_2GCpQECAyYgASFYIBtb9ToKXyIxRD1yaWL3WUDHM4iia6k_7VGEUtNZ9ybiIlggo0204WMtarbtGge6APYjFH0V-K0P3eQ-qUSPIXbn7n4",
+                      "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiTVY4alJSUjZaVEUxcTNCWlNmcHF1WUVIUkFXdGxxSzZYT2U5SEZ2ZGZLWSIsIm9yaWdpbiI6Imh0dHBzOi8vcDU3N2N2cHQtODAwMC5hc3NlLmRldnR1bm5lbHMubXMiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+                      "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEG1v1OgpfIjFEPXJpYvdZQMcziKJrqT_tUYRS01n3JuKjTbThYy1qtu0aB7oA9iMUfRX4rQ_d5D6pRI8hdufufg",
+                      "publicKeyAlgorithm": -7,
+                      "transports": ["internal"]
+                    },
+                    "type": "public-key",
+                    "username": "kokila"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } }
+      }
+    },
+    "/generate-authentication-options": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "options",
+        "description": "options",
+        "operationId": "options1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": { "type": "string", "example": "kokila" }
+                }
+              },
+              "examples": { "options": { "value": { "username": "kokila" } } }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } }
+      }
+    },
+    "/authentication/verify": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "verify",
+        "description": "verify",
+        "operationId": "verify1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "authenticatorAttachment": {
+                    "type": "string",
+                    "example": "platform"
+                  },
+                  "clientExtensionResults": {
+                    "type": "object",
+                    "properties": {}
+                  },
+                  "id": {
+                    "type": "string",
+                    "example": "OgxVGNwMT0CTH2Niup-uQw"
+                  },
+                  "rawId": {
+                    "type": "string",
+                    "example": "OgxVGNwMT0CTH2Niup-uQw"
+                  },
+                  "response": {
+                    "type": "object",
+                    "properties": {
+                      "authenticatorData": {
+                        "type": "string",
+                        "example": "vLoXnUgz3QLaYMB7-9Qb6R12whSH__VUcc9FyanXISsdAAAAAA"
+                      },
+                      "clientDataJSON": {
+                        "type": "string",
+                        "example": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQVVLdVZMUDJRZlJQVVZaX2YyTHhzVms2eHByRHc4eER0QlNnOTFHcFExcyIsIm9yaWdpbiI6ImFuZHJvaWQ6YXBrLWtleS1oYXNoOlVzVkNrMHdaQ1F1MGQzYTZBNGdoT1BlV0pzMzUzeGpfam9QV1lIMk01TnMiLCJhbmRyb2lkUGFja2FnZU5hbWUiOiJjb20uZWFzdHdpbmQuZmlkbzJjbGllbnRhdXRobmV4In0"
+                      },
+                      "signature": {
+                        "type": "string",
+                        "example": "MEYCIQCuRa_o7JL-CD0ztb9PWGTQnfUqCc1CFqPytl-_OVxodAIhAImjS18Bt0Q_PvPRysylvTqLfd5Wt5YIkCQRQDW9AI4A"
+                      },
+                      "userHandle": {
+                        "type": "string",
+                        "example": "68a85384351e2aa743cd98bc"
+                      }
+                    }
+                  },
+                  "type": { "type": "string", "example": "public-key" },
+                  "username": {
+                    "type": "string",
+                    "example": "devinda@gmail.com"
+                  }
+                }
+              },
+              "examples": {
+                "verify": {
+                  "value": {
+                    "authenticatorAttachment": "platform",
+                    "clientExtensionResults": {},
+                    "id": "OgxVGNwMT0CTH2Niup-uQw",
+                    "rawId": "OgxVGNwMT0CTH2Niup-uQw",
+                    "response": {
+                      "authenticatorData": "vLoXnUgz3QLaYMB7-9Qb6R12whSH__VUcc9FyanXISsdAAAAAA",
+                      "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQVVLdVZMUDJRZlJQVVZaX2YyTHhzVms2eHByRHc4eER0QlNnOTFHcFExcyIsIm9yaWdpbiI6ImFuZHJvaWQ6YXBrLWtleS1oYXNoOlVzVkNrMHdaQ1F1MGQzYTZBNGdoT1BlV0pzMzUzeGpfam9QV1lIMk01TnMiLCJhbmRyb2lkUGFja2FnZU5hbWUiOiJjb20uZWFzdHdpbmQuZmlkbzJjbGllbnRhdXRobmV4In0",
+                      "signature": "MEYCIQCuRa_o7JL-CD0ztb9PWGTQnfUqCc1CFqPytl-_OVxodAIhAImjS18Bt0Q_PvPRysylvTqLfd5Wt5YIkCQRQDW9AI4A",
+                      "userHandle": "68a85384351e2aa743cd98bc"
+                    },
+                    "type": "public-key",
+                    "username": "devinda@gmail.com"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } }
+      }
+    }
+  },
+  "tags": [{ "name": "register" }, { "name": "auth" }]
+}

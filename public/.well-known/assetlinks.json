@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.eastwind.fido2clientauthnex",
+      "sha256_cert_fingerprints": [
+        "52:C5:42:93:4C:19:09:0B:B4:77:76:BA:03:88:21:38:F7:96:26:CD:F9:DF:18:FF:8E:83:D6:60:7D:8C:E4:DB"
+      ]
+    }
+  }
+]

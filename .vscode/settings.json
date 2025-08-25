@@ -1,0 +1,12 @@
+{
+  "remote.portsAttributes": {
+    "8000": {
+      "label": "Backend API",
+      "onAutoForward": "openBrowser",
+      "elevateIfNeeded": false,
+      "requireLocalPort": false,
+      "protocol": "http"
+    }
+  },
+  "remote.autoForwardPorts": true
+}
